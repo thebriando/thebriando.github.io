@@ -19,10 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      # pnpm 12 ships as a native binary; pnpm/setup installs it from the packageManager field.
+      # (withastro/action installs pnpm through npm with scripts disabled, which leaves a broken stub.)
+      - uses: pnpm/setup@v2
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-          package-manager: pnpm@12.1.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
 
   deploy:
     needs: build
