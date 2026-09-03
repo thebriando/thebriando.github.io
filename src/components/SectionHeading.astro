@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+  class?: string;
+}
+const { id, index, title, class: className = '' } = Astro.props;
+---
+
+<div class:list={['hairline flex items-baseline gap-6 pt-5', className]}>
+  <span class="meta" aria-hidden="true">{index}</span>
+  <h2 id={id} style="font-size: var(--text-h3)">{title}</h2>
+</div>

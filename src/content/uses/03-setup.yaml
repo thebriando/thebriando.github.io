@@ -1,0 +1,10 @@
+category: Setup
+order: 3
+items:
+  - name: Apple Silicon Mac
+    note: 'Brian: add the model, display, keyboard, and anything else on the desk.'
+  - name: Terminal
+    note: 'zsh with Homebrew and nvm. Brian: add your terminal app, prompt, and editor if you want to go deeper.'
+  - name: Claude Code
+    url: https://claude.com/claude-code
+    note: Pair programmer for spikes, migrations, and this site.

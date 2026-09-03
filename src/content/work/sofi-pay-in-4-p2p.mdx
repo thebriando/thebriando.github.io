@@ -1,0 +1,34 @@
+---
+title: New payment rails for ten million members
+summary: Spiked, scoped, and shipped Pay in 4 and peer-to-peer payments on SoFi's money movement platform, reaching more than ten million banking members.
+company: SoFi
+role: Senior Software Engineer, Money Movement
+period: { start: '2024' }
+metrics:
+  - { label: 'Members reached', value: '10M+' }
+  - { label: 'Payment rails shipped', value: '2' }
+stack: [TypeScript, React, Payments, Feature flags]
+order: 3
+---
+
+{/* Draft written from resume bullets. Verify the narrative and add only publicly shareable detail before publishing. */}
+
+## Problem
+
+SoFi's banking members expected to split a purchase into four payments and to send money to a friend without leaving the app. Each of those is a new payment rail: new ledger behavior, new risk and compliance surfaces, and new failure modes that have to be handled without ever leaving a member unsure where their money is.
+
+## My role
+
+I joined the Money Movement team as a senior engineer and owned these rails from the first spike through launch. That meant proving feasibility, scoping the work across teams, and implementing the member-facing flows.
+
+## Approach
+
+**Spike before scoping.** I built throwaway prototypes first to find the real constraints: which systems the rails touched, where latency lived, and what the unhappy paths looked like. Scoping only started once those were known.
+
+**Design for the failure cases first.** A payment that silently fails is worse than one that never starts. The flows were built around explicit states for pending, delayed, and failed transfers, so the interface always tells the member what is happening and what comes next.
+
+**Roll out to ten million people gradually.** Both rails went out behind flags and in stages, with metrics gating each expansion, so a problem would surface in thousands of accounts rather than millions.
+
+## Outcome
+
+Pay in 4 and peer-to-peer payments shipped to more than ten million SoFi banking members.

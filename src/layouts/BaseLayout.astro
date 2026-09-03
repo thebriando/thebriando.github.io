@@ -1,0 +1,30 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/Footer.astro';
+import Head from '@/components/Head.astro';
+import Nav from '@/components/Nav.astro';
+import SkipLink from '@/components/SkipLink.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogSlug?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { title, description, ogSlug = 'home', type = 'website', noindex = false } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <Head {title} {description} {ogSlug} {type} {noindex} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-bg text-fg">
+    <SkipLink />
+    <Nav />
+    <main id="main" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

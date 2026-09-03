@@ -1,0 +1,150 @@
+.prose {
+  max-width: var(--measure);
+  font-size: var(--text-body);
+  line-height: 1.65;
+
+  & > * + * {
+    margin-top: 1.25em;
+  }
+
+  & h2 {
+    margin-top: 2.5em;
+    margin-bottom: 0.6em;
+    font-size: var(--text-h3);
+    line-height: 1.15;
+  }
+  & h3 {
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    font-family: var(--font-geist);
+    font-weight: 500;
+    font-size: 1.0625em;
+    letter-spacing: 0;
+  }
+  & h2 + *,
+  & h3 + * {
+    margin-top: 0;
+  }
+
+  & a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    &:hover {
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  & strong {
+    font-weight: 500;
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & li::marker {
+    color: var(--color-fg-muted);
+  }
+
+  & blockquote {
+    padding-left: 1.25em;
+    border-left: 1px solid var(--color-accent);
+    color: var(--color-fg-muted);
+    font-family: var(--font-instrument-serif);
+    font-size: 1.25em;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  & hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin-block: 3em;
+  }
+
+  & code {
+    font-family: var(--font-geist-mono);
+    font-size: 0.875em;
+  }
+  & :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    background: var(--color-bg-raised);
+  }
+
+  & pre {
+    padding: 1.25rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-line);
+    overflow-x: auto;
+    line-height: 1.55;
+    font-size: 0.875rem;
+  }
+  & pre code {
+    font-size: inherit;
+  }
+  & .astro-code,
+  & .astro-code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+    background-color: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
+  }
+  & .astro-code {
+    /* biome-ignore lint/complexity/noImportantStyles: Shiki sets background-color inline on <pre> */
+    background-color: var(--color-bg-raised) !important;
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375em;
+    font-variant-numeric: tabular-nums;
+  }
+  & th,
+  & td {
+    padding: 0.6em 0.75em;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  & th {
+    font-family: var(--font-geist-mono);
+    font-size: var(--text-meta);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  & figure {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  @media (width >= 64rem) {
+    & figure {
+      margin-inline: -4rem;
+    }
+  }
+  & figcaption {
+    margin-top: 0.75em;
+    font-family: var(--font-geist-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.04em;
+    color: var(--color-fg-muted);
+    padding-inline: var(--gutter);
+  }
+  & img {
+    border-radius: 4px;
+    border: 1px solid var(--color-line);
+  }
+}

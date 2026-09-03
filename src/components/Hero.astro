@@ -1,0 +1,30 @@
+---
+/**
+ * Page-opening block. The default slot is the headline (may contain <em>);
+ * the optional `sub` slot is a lede paragraph or a metadata line.
+ */
+interface Props {
+  kicker?: string;
+  compact?: boolean;
+  class?: string;
+}
+const { kicker, compact = false, class: className = '' } = Astro.props;
+---
+
+<section
+  class:list={[
+    'wrap pt-[var(--space-block)]',
+    compact ? 'pb-[var(--space-block)]' : 'pb-[var(--space-section)]',
+    className,
+  ]}
+>
+  {kicker && <p class="meta hero-line mb-6" style="--i: 0">{kicker}</p>}
+  <h1 class="hero-line max-w-[18ch]" style="--i: 1"><slot /></h1>
+  {
+    Astro.slots.has('sub') && (
+      <div class="hero-line mt-8 md:mt-10" style="--i: 2">
+        <slot name="sub" />
+      </div>
+    )
+  }
+</section>

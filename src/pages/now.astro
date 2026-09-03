@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Hero from '@/components/Hero.astro';
+import Prose from '@/components/Prose.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatLongDate, getLatestNow } from '@/lib/collections';
+
+const entry = await getLatestNow();
+if (!entry) throw new Error('No /now entry found in src/content/now');
+const { Content } = await render(entry);
+const updated = formatLongDate(entry.data.updated);
+---
+
+<BaseLayout title="Now" description={`What Brian Do is focused on right now. Updated ${updated}.`} ogSlug="now">
+  <Hero kicker={`Now · ${entry.data.location}`} compact>
+    What I'm doing <em>now</em>.
+    <p slot="sub" class="meta">
+      Updated <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time>
+    </p>
+  </Hero>
+  <div class="wrap">
+    <Prose>
+      <Content />
+    </Prose>
+  </div>
+</BaseLayout>

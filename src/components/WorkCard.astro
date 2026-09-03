@@ -1,0 +1,43 @@
+---
+import { formatPeriod, type WorkEntry } from '@/lib/collections';
+import Chip from './Chip.astro';
+import Metric from './Metric.astro';
+
+interface Props {
+  entry: WorkEntry;
+  index: number;
+}
+const { entry, index } = Astro.props;
+const { title, summary, company, period, metrics, stack } = entry.data;
+const href = `/work/${entry.id}/`;
+const headline = metrics[0];
+---
+
+<article class="reveal hairline grid gap-6 py-10 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-14 md:py-12">
+  <div>
+    <p class="meta mb-5">
+      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <span class="mx-2" aria-hidden="true">·</span>{company}
+      <span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
+    </p>
+    <h3 class="max-w-[22ch]">
+      <a
+        href={href}
+        class="decoration-line underline-offset-[0.12em] hover:underline"
+        style={`view-transition-name: work-${entry.id}`}
+      >
+        {title}
+      </a>
+    </h3>
+    <p class="mt-4 max-w-[var(--measure)] text-fg-muted">{summary}</p>
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+      {stack.map((item) => <li><Chip label={item} /></li>)}
+    </ul>
+  </div>
+  <div class="flex items-end justify-between gap-6 md:flex-col md:items-start md:justify-between">
+    {headline && <Metric label={headline.label} value={headline.value} />}
+    <a href={href} class="meta link-quiet whitespace-nowrap">
+      Read more<span aria-hidden="true"> →</span>
+    </a>
+  </div>
+</article>

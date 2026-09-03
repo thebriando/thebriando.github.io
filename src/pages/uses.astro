@@ -1,0 +1,46 @@
+---
+import Hero from '@/components/Hero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getUses } from '@/lib/collections';
+
+const categories = await getUses();
+---
+
+<BaseLayout title="Uses" description="The tools, languages, and setup Brian Do works with day to day." ogSlug="uses">
+  <Hero kicker="Uses" compact>
+    The tools I <em>reach for</em>.
+    <p slot="sub" class="lede text-fg-muted">
+      A running list of what I work with, in the spirit of
+      <a href="https://uses.tech" class="link">uses.tech</a>.
+    </p>
+  </Hero>
+
+  {
+    categories.map((category, index) => (
+      <section class="wrap mt-[var(--space-block)]" aria-labelledby={`uses-${category.id}`}>
+        <SectionHeading
+          id={`uses-${category.id}`}
+          index={String(index + 1).padStart(2, '0')}
+          title={category.data.category}
+        />
+        <ul>
+          {category.data.items.map((item) => (
+            <li class="reveal hairline grid gap-1 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
+              <p class="font-medium">
+                {item.url ? (
+                  <a href={item.url} class="link">
+                    {item.name}
+                  </a>
+                ) : (
+                  item.name
+                )}
+              </p>
+              {item.note && <p class="max-w-[var(--measure)] text-fg-muted">{item.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

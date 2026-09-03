@@ -1,0 +1,88 @@
+---
+import Chip from '@/components/Chip.astro';
+import Metric from '@/components/Metric.astro';
+import Prose from '@/components/Prose.astro';
+import { formatPeriod, getPublishedWork, type WorkEntry } from '@/lib/collections';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  entry: WorkEntry;
+}
+const { entry } = Astro.props;
+const { title, summary, company, role, period, metrics, stack } = entry.data;
+
+const all = await getPublishedWork();
+const index = all.findIndex((item) => item.id === entry.id);
+const previous = index > 0 ? all[index - 1] : undefined;
+const next = index < all.length - 1 ? all[index + 1] : undefined;
+---
+
+<BaseLayout title={title} description={summary} ogSlug={`work/${entry.id}`} type="article">
+  <article>
+    <header class="wrap pt-[var(--space-block)]">
+      <p class="meta hero-line" style="--i: 0">
+        <a href="/work/" class="link-quiet">Work</a>
+        <span class="mx-2" aria-hidden="true">·</span>{company}
+        <span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
+      </p>
+      <h1 class="hero-line mt-6 max-w-[16ch]" style={`--i: 1; view-transition-name: work-${entry.id}`}>
+        {title}
+      </h1>
+      <p class="lede hero-line mt-8 text-fg-muted" style="--i: 2">{summary}</p>
+      <ul
+        class="hero-line hairline mt-12 grid grid-cols-2 gap-x-8 gap-y-8 pt-8 md:grid-cols-4"
+        style="--i: 3"
+        aria-label="Key metrics"
+      >
+        {
+          metrics.map((metric) => (
+            <li>
+              <Metric label={metric.label} value={metric.value} size="lg" />
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <div class="wrap mt-[var(--space-block)] grid gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-20">
+      <Prose>
+        <slot />
+      </Prose>
+      <aside class="order-first flex flex-col gap-8 lg:order-none lg:pt-2">
+        <div>
+          <p class="meta mb-2">Role</p>
+          <p>{role}</p>
+        </div>
+        <div>
+          <p class="meta mb-3">Stack</p>
+          <ul class="flex flex-wrap gap-2">
+            {stack.map((item) => <li><Chip label={item} /></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    {
+      (previous || next) && (
+        <nav aria-label="More work" class="wrap hairline mt-[var(--space-section)] grid gap-8 pt-8 md:grid-cols-2">
+          {previous && (
+            <a href={`/work/${previous.id}/`} class="group flex flex-col gap-2">
+              <span class="meta">← Previous</span>
+              <span class="font-serif text-[1.375rem] leading-tight group-hover:underline">
+                {previous.data.title}
+              </span>
+            </a>
+          )}
+          {next && (
+            <a href={`/work/${next.id}/`} class="group flex flex-col gap-2 md:col-start-2 md:text-right">
+              <span class="meta">Next →</span>
+              <span class="font-serif text-[1.375rem] leading-tight group-hover:underline">
+                {next.data.title}
+              </span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>

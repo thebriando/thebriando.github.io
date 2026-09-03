@@ -1,0 +1,38 @@
+---
+import { site } from '@/data/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <nav aria-label="Primary" class="wrap flex items-center justify-between py-6 md:py-8">
+    <a
+      href="/"
+      class="meta link-quiet"
+      aria-current={isCurrent('/') ? 'page' : undefined}
+      style="color: var(--color-fg)"
+    >
+      {site.name}
+    </a>
+    <ul class="flex items-center gap-5 md:gap-7">
+      {
+        site.nav.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              class="meta link-quiet"
+              aria-current={isCurrent(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="-mr-2 flex">
+        <ThemeToggle />
+      </li>
+    </ul>
+  </nav>
+</header>

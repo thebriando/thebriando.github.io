@@ -1,0 +1,22 @@
+category: Development
+order: 1
+items:
+  - name: TypeScript
+    url: https://www.typescriptlang.org
+    note: Default for anything that runs in a browser or on Node.
+  - name: React
+    url: https://react.dev
+    note: The frontend framework I've shipped the most production code in.
+  - name: Node.js and pnpm
+    url: https://pnpm.io
+    note: pnpm for workspaces and its content-addressable store.
+  - name: Parcel
+    url: https://parceljs.org
+    note: The bundler I helped ship to Jira and Bitbucket, and still my first pick for new projects.
+  - name: GraphQL
+    url: https://graphql.org
+  - name: Go
+    url: https://go.dev
+    note: For services. UW Marketplace's backend was Go microservices.
+  - name: Docker
+    url: https://www.docker.com

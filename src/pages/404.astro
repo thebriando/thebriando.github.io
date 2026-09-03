@@ -1,0 +1,15 @@
+---
+import Hero from '@/components/Hero.astro';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" description={site.description} ogSlug="home" noindex>
+  <Hero kicker="404">
+    Nothing lives at this <em>address</em>.
+    <p slot="sub" class="lede">
+      The page may have moved, or the link was mistyped.
+      <a href="/" class="link">Head back home</a>.
+    </p>
+  </Hero>
+</BaseLayout>

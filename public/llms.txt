@@ -1,0 +1,16 @@
+# Brian Do
+
+> Senior software engineer in Seattle, WA. Products used by millions and the tooling that ships them: payment rails at SoFi (Oct 2024–present), growth features in Jira and the Parcel build pipeline at Atlassian (Jul 2020–Oct 2024).
+
+## Pages
+
+- [Home](https://thebriando.github.io/): summary, selected work, experience timeline
+- [Work](https://thebriando.github.io/work/): selected work with outcomes
+- [Now](https://thebriando.github.io/now/): current focus
+- [Uses](https://thebriando.github.io/uses/): tools and setup
+- [Resume (PDF)](https://thebriando.github.io/brian-do-resume.pdf)
+
+## Contact
+
+- Email: thebriando@gmail.com
+- GitHub: https://github.com/thebriando

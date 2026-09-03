@@ -1,0 +1,13 @@
+---
+import type { ExperienceEntry } from '@/lib/collections';
+import ExperienceItem from './ExperienceItem.astro';
+
+interface Props {
+  items: ExperienceEntry[];
+}
+const { items } = Astro.props;
+---
+
+<ol>
+  {items.map((item) => <ExperienceItem item={item} />)}
+</ol>

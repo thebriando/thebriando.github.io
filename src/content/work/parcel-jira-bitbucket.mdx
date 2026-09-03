@@ -1,0 +1,40 @@
+---
+title: Shipping Parcel to every Jira and Bitbucket customer
+summary: Moved Atlassian's largest frontends from Webpack to Parcel in production, cutting two hours from branch builds and $65k a year from CI.
+company: Atlassian
+role: Software Engineer, UI Platform
+period: { start: '2020', end: '2024' }
+metrics:
+  - { label: 'Branch build time', value: '−2 h' }
+  - { label: 'CI cost per year', value: '−$65k' }
+  - { label: 'Memory usage', value: '−40%' }
+  - { label: 'Save-to-reload time', value: '−80%' }
+stack: [Parcel, Webpack, TypeScript, Node.js, Rust]
+order: 1
+---
+
+{/* Draft written from resume bullets. Every number below is already on the public resume; verify the narrative before publishing. */}
+
+## Problem
+
+Jira is one of the largest JavaScript codebases at Atlassian, and by 2020 its Webpack build had become the slowest part of shipping a change. Branch builds took hours of CI time per run, local rebuilds were slow enough to interrupt flow, and the bill scaled with every team that landed code in the monorepo.
+
+[Parcel](https://parceljs.org), an open-source bundler with more than 800k monthly downloads, had the architecture to fix this: a Rust-based transformer pipeline, a persistent cache, and a plugin model that could express everything Jira needed. It had never been run at Jira's scale.
+
+## My role
+
+I was an engineer on the UI Platform team and a Parcel contributor. I owned the stream that moved branch builds off Webpack, led a project stream to redesign Parcel's internal graph structure, and built the tooling we used to prove the migration was safe.
+
+## Approach
+
+**Migrate where the payoff was largest and the blast radius smallest.** Branch builds ran on every push and had no customer exposure, so they went first. That gave us months of real traffic through Parcel before a single production bundle changed.
+
+**Fix the bundler, not just the config.** Once Jira was building on Parcel, the profile pointed upstream. I led a redesign of Parcel's graph structure that improved build times by more than 12% and cut memory usage by more than 40%, work that shipped to every Parcel user, not only Atlassian.
+
+**Make the developer loop fast.** A set of build optimizations brought save-to-reload times down by 80%, which mattered to engineers more than any CI number.
+
+**Measure runtime, not just build time.** A faster build that shipped a slower page would have been a regression. I built a tool that reliably compares runtime performance between two bundles, and it became a go-to observability tool at Atlassian well beyond the migration.
+
+## Outcome
+
+Parcel now builds Jira and Bitbucket in production for every customer. Branch builds are two hours faster, CI spend dropped by $65k a year, and the upstream graph redesign made Parcel leaner for everyone who uses it.

@@ -1,0 +1,47 @@
+---
+import Hero from '@/components/Hero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import { site } from '@/data/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedWork } from '@/lib/collections';
+
+const work = await getPublishedWork();
+const description =
+  'Selected work from SoFi and Atlassian: payment rails, dispute tracking, Jira growth features, and the Parcel bundler migration, each with the outcome attached.';
+---
+
+<BaseLayout title="Work" description={description} ogSlug="work">
+  <Hero kicker="Selected work" compact>
+    Four things I've shipped, with the <em>numbers</em> attached.
+    <p slot="sub" class="lede text-fg-muted">
+      The details behind each one: the problem, what I owned, how it was built, and what changed.
+    </p>
+  </Hero>
+
+  <section class="wrap" aria-labelledby="work-list">
+    <h2 id="work-list" class="sr-only">Work</h2>
+    {work.map((entry, index) => <WorkCard entry={entry} index={index} />)}
+  </section>
+
+  <section class="wrap mt-[var(--space-section)]" aria-labelledby="side-projects">
+    <SectionHeading id="side-projects" index="+" title="Side projects" />
+    <ul>
+      {
+        site.projects.map((project) => (
+          <li class="reveal hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+            <p class="meta pt-1">{project.role}</p>
+            <div>
+              <h3 class="font-sans text-[1.0625rem] font-medium tracking-normal">
+                <a href={project.url} class="link">
+                  {project.name}
+                </a>
+              </h3>
+              <p class="mt-2 max-w-[var(--measure)] text-fg-muted">{project.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
