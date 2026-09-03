@@ -1,0 +1,186 @@
+/* Print sheet styles for /print/work/ (rendered to PDF by scripts/work-pdf.mjs). */
+
+@page {
+  size: Letter;
+  margin: 0.65in 0.75in 0.7in;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 7.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6f6a63;
+
+  @bottom-left {
+    content: 'Brian Do · Selected work';
+    vertical-align: top;
+    padding-top: 0.12in;
+  }
+  @bottom-right {
+    content: counter(page) ' / ' counter(pages);
+    vertical-align: top;
+    padding-top: 0.12in;
+  }
+}
+
+html {
+  color-scheme: light;
+  font-size: 10.5pt;
+  --text-display: 56pt;
+  --text-h2: 27pt;
+  --text-h3: 17pt;
+  --text-lede: 12.5pt;
+  --text-body: 10.5pt;
+  --text-meta: 7.5pt;
+  --measure: none;
+}
+
+body {
+  background: #fff;
+}
+body::before {
+  display: none;
+}
+
+/* Each sheet starts a new page; long entries may run onto a second page. */
+.sheet {
+  break-before: page;
+  page-break-before: always;
+  background: var(--color-bg);
+}
+.sheet:first-child {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+/* Cover */
+.cover .display {
+  margin-top: 0.35in;
+  max-width: 6in;
+}
+.cover .lede {
+  margin-top: 0.3in;
+  max-width: 5.6in;
+}
+.cover-contact {
+  margin-top: 0.4in;
+  display: grid;
+  grid-template-columns: 1.2in 1fr;
+  row-gap: 0.08in;
+  font-size: 9.5pt;
+}
+.cover-contact dt {
+  font-family: var(--font-geist-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+  padding-top: 2pt;
+}
+.cover-toc {
+  margin-top: 0.55in;
+  border-top: 1px solid var(--color-line);
+}
+.cover-toc li {
+  display: grid;
+  grid-template-columns: 0.5in 1fr auto;
+  gap: 0.2in;
+  padding: 0.13in 0;
+  border-bottom: 1px solid var(--color-line);
+  align-items: baseline;
+}
+.cover-toc .toc-title {
+  font-family: var(--font-instrument-serif);
+  font-size: 15pt;
+  letter-spacing: -0.01em;
+}
+
+/* Work entry */
+.entry-title {
+  margin-top: 0.1in;
+  max-width: 6.2in;
+  font-size: var(--text-h2);
+  line-height: 1.02;
+}
+.entry-summary {
+  margin-top: 0.12in;
+  max-width: 6.2in;
+  color: var(--color-fg-muted);
+  font-size: 11pt;
+}
+.metrics {
+  margin-top: 0.18in;
+  padding-top: 0.14in;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.2in;
+}
+.entry-body {
+  margin-top: 0.22in;
+  column-count: 2;
+  column-gap: 0.35in;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+.entry-body > * + * {
+  margin-top: 0.8em;
+}
+.entry-body h2 {
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
+  font-size: 13pt;
+  break-after: avoid;
+  break-inside: avoid;
+}
+.entry-body > h2:first-child {
+  margin-top: 0;
+}
+.chips {
+  margin-top: 0.18in;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4pt;
+  break-inside: avoid;
+}
+
+/* Closing sheet */
+.closing-list {
+  border-top: 1px solid var(--color-line);
+}
+.closing-list li {
+  display: grid;
+  grid-template-columns: 1.55in 1fr;
+  gap: 0.25in;
+  padding: 0.14in 0;
+  border-bottom: 1px solid var(--color-line);
+  break-inside: avoid;
+}
+.closing-list h3 {
+  font-family: var(--font-geist);
+  font-weight: 500;
+  font-size: 10.5pt;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+.closing-list p {
+  margin-top: 3pt;
+  color: var(--color-fg-muted);
+}
+.closing-section + .closing-section {
+  margin-top: 0.4in;
+}
+
+/* On screen, show each sheet as a Letter page on a desk. */
+@media screen {
+  body {
+    background: #e7e4de;
+    padding: 2rem 0;
+  }
+  .sheet {
+    box-sizing: border-box;
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto 2rem;
+    padding: 0.65in 0.75in 0.7in;
+    box-shadow: 0 2px 24px rgb(0 0 0 / 0.14);
+  }
+}

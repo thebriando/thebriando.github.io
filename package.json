@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
-    "verify": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:e2e"
+    "verify": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:e2e",
+    "pdf": "astro build && node scripts/work-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.0.0",

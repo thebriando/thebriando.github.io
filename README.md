@@ -28,6 +28,10 @@ pnpm verify       # lint, typecheck, unit tests, build, e2e
 Other scripts: `pnpm build`, `pnpm preview`, `pnpm check`, `pnpm lint`, `pnpm format`,
 `pnpm test`, `pnpm test:e2e` (run `pnpm exec playwright install chromium` once), `pnpm lhci`.
 
+`pnpm pdf` renders the hidden `/print/work/` sheet to `out/Brian-Do-Selected-Work.pdf`, a
+Letter-size PDF of the work entries for anyone who asks for one. It uses the same content
+collections and design tokens as the site, so it stays in sync with the work pages.
+
 ## Edit content
 
 Everything editable lives under `src/content/` and is validated by `src/content.config.ts`.

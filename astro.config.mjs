@@ -13,7 +13,10 @@ export default defineConfig({
     // One ~12 kB stylesheet for the whole site: inlining it removes the render-blocking request.
     inlineStylesheets: 'always',
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/og/') })],
+  integrations: [
+    mdx(),
+    sitemap({ filter: (page) => !page.includes('/og/') && !page.includes('/print/') }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
