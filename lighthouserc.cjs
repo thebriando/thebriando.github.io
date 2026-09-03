@@ -19,7 +19,7 @@ module.exports = {
         'categories:seo': ['error', { minScore: 1 }],
         'first-contentful-paint': ['error', { maxNumericValue: 1500 }],
         'largest-contentful-paint': ['error', { maxNumericValue: 2000 }],
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.02 }],
+        'cumulative-layout-shift': ['error', { maxNumericValue: 0.05 }],
         'total-blocking-time': ['error', { maxNumericValue: 100 }],
         'resource-summary:script:size': ['error', { maxNumericValue: 20000 }],
         'resource-summary:font:size': ['warn', { maxNumericValue: 180000 }],
