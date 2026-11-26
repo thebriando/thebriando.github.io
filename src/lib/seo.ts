@@ -17,7 +17,6 @@ export function jsonLdPerson() {
     '@type': 'Person',
     name: site.name,
     url: site.url,
-    email: `mailto:${site.email}`,
     jobTitle: site.role,
     worksFor: { '@type': 'Organization', name: site.company.name, url: site.company.url },
     address: {
