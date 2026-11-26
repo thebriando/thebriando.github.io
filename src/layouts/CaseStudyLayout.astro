@@ -20,18 +20,18 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
 <BaseLayout title={title} description={summary} ogSlug={`work/${entry.id}`} type="article">
   <article>
     <header class="wrap pt-[var(--space-block)]">
-      <p class="meta hero-line" style="--i: 0">
-        <a href="/work/" class="link-quiet">Work</a>
+      <p class="meta">
+        <a href="/work/" class="link">Work</a>
+        <span class="work-index ml-2">{String(index + 1).padStart(2, '0')}</span>
         <span class="mx-2" aria-hidden="true">·</span>{company}
         <span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
       </p>
-      <h1 class="hero-line mt-6 max-w-[16ch]" style={`--i: 1; view-transition-name: work-${entry.id}`}>
+      <h1 class="mt-4 max-w-[28ch]">
         {title}
       </h1>
-      <p class="lede hero-line mt-8 text-fg-muted" style="--i: 2">{summary}</p>
+      <p class="lede mt-4 text-fg-muted">{summary}</p>
       <ul
-        class="hero-line hairline mt-12 grid grid-cols-2 gap-x-8 gap-y-8 pt-8 md:grid-cols-4"
-        style="--i: 3"
+        class="hairline mt-8 grid grid-cols-2 gap-x-4 gap-y-6 border-b border-line py-5 md:grid-cols-4 md:gap-x-8 md:py-6"
         aria-label="Key metrics"
       >
         {
@@ -44,18 +44,18 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
       </ul>
     </header>
 
-    <div class="wrap mt-[var(--space-block)] grid gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-20">
+    <div class="wrap mt-[var(--space-block)] grid gap-8 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-16">
       <Prose>
         <slot />
       </Prose>
-      <aside class="order-first flex flex-col gap-8 lg:order-none lg:pt-2">
+      <aside class="order-first grid content-start gap-4 sm:grid-cols-2 lg:order-none lg:grid-cols-1 lg:gap-6">
         <div>
           <p class="meta mb-2">Role</p>
           <p>{role}</p>
         </div>
         <div>
-          <p class="meta mb-3">Stack</p>
-          <ul class="flex flex-wrap gap-2">
+          <p class="meta mb-2">Stack</p>
+          <ul class="flex flex-wrap gap-1">
             {stack.map((item) => <li><Chip label={item} /></li>)}
           </ul>
         </div>
@@ -64,7 +64,7 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
 
     {
       (previous || next) && (
-        <nav aria-label="More work" class="wrap hairline mt-[var(--space-section)] grid gap-8 pt-8 md:grid-cols-2">
+        <nav aria-label="More work" class="wrap hairline mt-[var(--space-block)] grid gap-6 pt-6 md:grid-cols-2">
           {previous && (
             <a href={`/work/${previous.id}/`} class="group flex flex-col gap-2">
               <span class="meta">← Previous</span>

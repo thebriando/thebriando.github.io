@@ -5,11 +5,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Not found" description={site.description} ogSlug="home" noindex>
-  <Hero kicker="404">
-    Nothing lives at this <em>address</em>.
+  <Hero kicker="404" compact>
+    Page not found
     <p slot="sub" class="lede">
       The page may have moved, or the link was mistyped.
-      <a href="/" class="link">Head back home</a>.
+      <a href="/" class="link">Back to home</a>
     </p>
   </Hero>
 </BaseLayout>

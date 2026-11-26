@@ -42,7 +42,7 @@ const domain = site.url.replace(/^https?:\/\//, '');
       {
         work.map((entry, index) => (
           <li>
-            <span class="meta">{String(index + 1).padStart(2, '0')}</span>
+            <span class="meta work-index">{String(index + 1).padStart(2, '0')}</span>
             <span class="toc-title">{entry.data.title}</span>
             <span class="meta">{entry.data.company}</span>
           </li>
@@ -57,7 +57,7 @@ const domain = site.url.replace(/^https?:\/\//, '');
       return (
         <article class="sheet">
           <p class="meta">
-            {String(index + 1).padStart(2, '0')} · {company} · {formatPeriod(period)} · {role}
+            <span class="work-index">{String(index + 1).padStart(2, '0')}</span> · {company} · {formatPeriod(period)} · {role}
           </p>
           <h2 class="entry-title">{title}</h2>
           <p class="entry-summary">{summary}</p>

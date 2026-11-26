@@ -5,8 +5,7 @@
   margin: 0.65in 0.75in 0.7in;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 7.5pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: #6f6a63;
 
   @bottom-left {
@@ -38,9 +37,6 @@ html,
 body {
   background: var(--color-bg);
 }
-body::before {
-  display: none;
-}
 
 /* Each sheet starts a new page; long entries may run onto a second page. */
 .sheet {
@@ -71,8 +67,7 @@ body::before {
 .cover-contact dt {
   font-family: var(--font-geist-mono);
   font-size: var(--text-meta);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--color-fg-muted);
   padding-top: 2pt;
 }
@@ -132,9 +127,6 @@ body::before {
   break-after: avoid;
   break-inside: avoid;
 }
-.entry-body > h2:first-child {
-  margin-top: 0;
-}
 .chips {
   margin-top: 0.18in;
   display: flex;
@@ -174,15 +166,27 @@ body::before {
 @media screen {
   body {
     background: #e7e4de;
-    padding: 2rem 0;
+    padding: clamp(1rem, 4vw, 2rem);
   }
   .sheet {
     box-sizing: border-box;
-    width: 8.5in;
+    width: min(100%, 8.5in);
     min-height: 11in;
     margin: 0 auto 2rem;
-    padding: 0.65in 0.75in 0.7in;
+    padding: clamp(1rem, 5vw, 0.65in) clamp(1rem, 6vw, 0.75in) 0.7in;
     background: var(--color-bg);
     box-shadow: 0 2px 24px rgb(0 0 0 / 0.14);
+  }
+
+  @media (width < 40rem) {
+    .sheet {
+      min-height: auto;
+    }
+    .entry-body {
+      column-count: 1;
+    }
+    .metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 }

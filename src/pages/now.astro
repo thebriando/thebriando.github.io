@@ -12,8 +12,8 @@ const updated = formatLongDate(entry.data.updated);
 ---
 
 <BaseLayout title="Now" description={`What Brian Do is focused on right now. Updated ${updated}.`} ogSlug="now">
-  <Hero kicker={`Now · ${entry.data.location}`} compact>
-    What I'm doing <em>now</em>.
+  <Hero kicker={entry.data.location} compact>
+    Now
     <p slot="sub" class="meta">
       Updated <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time>
     </p>

@@ -8,17 +8,17 @@ const categories = await getUses();
 ---
 
 <BaseLayout title="Uses" description="The tools, languages, and setup Brian Do works with day to day." ogSlug="uses">
-  <Hero kicker="Uses" compact>
-    The tools I <em>reach for</em>.
+  <Hero compact>
+    Tools and setup
     <p slot="sub" class="lede text-fg-muted">
-      A running list of what I work with, in the spirit of
+      My day-to-day tools for development, design, and the desk. Inspired by
       <a href="https://uses.tech" class="link">uses.tech</a>.
     </p>
   </Hero>
 
   {
     categories.map((category, index) => (
-      <section class="wrap mt-[var(--space-block)]" aria-labelledby={`uses-${category.id}`}>
+      <section class="wrap [&+section]:mt-[var(--space-block)]" aria-labelledby={`uses-${category.id}`}>
         <SectionHeading
           id={`uses-${category.id}`}
           index={String(index + 1).padStart(2, '0')}
@@ -26,7 +26,7 @@ const categories = await getUses();
         />
         <ul>
           {category.data.items.map((item) => (
-            <li class="reveal hairline grid gap-1 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
+            <li class="hairline grid gap-1 py-4 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
               <p class="font-medium">
                 {item.url ? (
                   <a href={item.url} class="link">

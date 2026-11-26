@@ -12,10 +12,10 @@ const description =
 ---
 
 <BaseLayout title="Work" description={description} ogSlug="work">
-  <Hero kicker="Selected work" compact>
-    Four things I've shipped, with the <em>numbers</em> attached.
+  <Hero compact>
+    Selected work
     <p slot="sub" class="lede text-fg-muted">
-      The details behind each one: the problem, what I owned, how it was built, and what changed.
+      Case studies from SoFi and Atlassian: what I owned, how we built it, and what changed.
     </p>
   </Hero>
 
@@ -29,7 +29,7 @@ const description =
     <ul>
       {
         site.projects.map((project) => (
-          <li class="reveal hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+          <li class="hairline grid gap-2 py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 md:py-8">
             <p class="meta pt-1">{project.role}</p>
             <div>
               <h3 class="font-sans text-[1.0625rem] font-medium tracking-normal">

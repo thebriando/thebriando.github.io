@@ -14,11 +14,11 @@ const { education } = site;
 
 <BaseLayout title={site.name} description={site.description} ogSlug="home">
   <Hero kicker={`${site.role} · ${site.location}`}>
-    Products used by <em>millions</em>, and the tooling that ships them.
-    <p slot="sub" class="lede">
-      I'm Brian Do, a senior software engineer in Seattle. I've built payment rails at
-      <a href={site.company.url} class="link">SoFi</a>, growth features in Jira, and the Parcel build
-      pipeline behind Atlassian's largest frontends.
+    {site.name}
+    <p slot="sub" class="lede text-fg-muted">
+      I build consumer products and the tools that ship them. At
+      <a href={site.company.url} class="link">SoFi</a>, that meant payment rails and dispute tracking.
+      At Atlassian, it meant Jira growth features and the Parcel build pipeline.
     </p>
   </Hero>
 
@@ -27,24 +27,24 @@ const { education } = site;
     <div>
       {work.map((entry, index) => <WorkCard entry={entry} index={index} />)}
     </div>
-    <p class="mt-8">
-      <a href="/work/" class="meta link-quiet">All work<span aria-hidden="true"> →</span></a>
+    <p class="mt-4">
+      <a href="/work/" class="link text-sm">All work<span aria-hidden="true"> →</span></a>
     </p>
   </section>
 
   <section class="wrap mt-[var(--space-section)]" aria-labelledby="experience">
     <SectionHeading id="experience" index="02" title="Experience" />
     <Timeline items={experience} />
-    <p class="mt-8">
-      <a href={site.resumePath} class="meta link-quiet" download="Brian-Do-Resume.pdf">
-        Resume as PDF<span aria-hidden="true"> ↓</span>
+    <p class="mt-4">
+      <a href={site.resumePath} class="link text-sm" download="Brian-Do-Resume.pdf">
+        Resume (PDF)<span aria-hidden="true"> ↓</span>
       </a>
     </p>
   </section>
 
   <section class="wrap mt-[var(--space-section)]" aria-labelledby="education">
     <SectionHeading id="education" index="03" title="Education" />
-    <div class="reveal grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+    <div class="hairline grid gap-2 py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 md:py-8">
       <p class="meta pt-1">{education.start} – {education.end}</p>
       <div>
         <h3 class="font-sans text-[1.0625rem] font-medium tracking-normal">

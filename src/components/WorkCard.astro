@@ -13,31 +13,27 @@ const href = `/work/${entry.id}/`;
 const headline = metrics[0];
 ---
 
-<article class="reveal hairline grid gap-6 py-10 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-14 md:py-12">
+<article
+  class="hairline grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-4 py-6 md:grid-cols-[2.5rem_minmax(0,1fr)_minmax(10rem,14rem)] md:gap-x-6 md:py-8"
+>
+  <span class="meta work-index pt-1" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
   <div>
-    <p class="meta mb-5">
-      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      <span class="mx-2" aria-hidden="true">·</span>{company}
-      <span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
+    <p class="meta mb-2">
+      {company}<span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
     </p>
-    <h3 class="max-w-[22ch]">
-      <a
-        href={href}
-        class="decoration-line underline-offset-[0.12em] hover:underline"
-        style={`view-transition-name: work-${entry.id}`}
-      >
-        {title}
+    <h3 class="max-w-[36ch]">
+      <a href={href} class="decoration-accent underline-offset-4 hover:underline">
+        {title}<span class="ml-2 inline-block font-sans text-base text-accent" aria-hidden="true">→</span>
       </a>
     </h3>
-    <p class="mt-4 max-w-[var(--measure)] text-fg-muted">{summary}</p>
-    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+    <p class="mt-2 max-w-[var(--measure)] text-fg-muted">{summary}</p>
+    <ul class="mt-3 flex flex-wrap gap-1" aria-label="Stack">
       {stack.map((item) => <li><Chip label={item} /></li>)}
     </ul>
   </div>
-  <div class="flex items-end justify-between gap-6 md:flex-col md:items-start md:justify-between">
-    {headline && <Metric label={headline.label} value={headline.value} />}
-    <a href={href} class="meta link-quiet whitespace-nowrap">
-      Read more<span aria-hidden="true"> →</span>
-    </a>
-  </div>
+  {headline && (
+    <div class="col-start-2 border-l border-line pl-3 md:col-start-3 md:row-start-1 md:self-center md:pl-5">
+      <Metric label={headline.label} value={headline.value} />
+    </div>
+  )}
 </article>

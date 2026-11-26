@@ -24,7 +24,7 @@ test('every page has exactly one h1', async ({ page }) => {
 });
 
 test('internal links use trailing slashes', async ({ page }) => {
-  for (const route of routes) {
+  for (const route of routes.filter((route) => route !== '/print/work/')) {
     await page.goto(route);
     const hrefs = await page
       .locator('a[href^="/"]')

@@ -9,7 +9,7 @@ const { item } = Astro.props;
 const { company, url, title, team, start, end, bullets, stack } = item.data;
 ---
 
-<li class="reveal hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+<li class="hairline grid gap-2 py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8 md:py-8">
   <p class="meta pt-1">
     <time datetime={start}>{formatRange(start, end)}</time>
   </p>
@@ -19,11 +19,11 @@ const { company, url, title, team, start, end, bullets, stack } = item.data;
       <span class="text-fg-muted" aria-hidden="true"> · </span>
       {url ? <a href={url} class="link">{company}</a> : company}
     </h3>
-    {team && <p class="meta mt-1.5">{team}</p>}
+    {team && <p class="meta mt-1">{team}</p>}
     <ul class="mt-4 flex max-w-[var(--measure)] flex-col gap-2 text-fg-muted">
       {bullets.map((bullet) => <li>{bullet}</li>)}
     </ul>
-    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Stack">
+    <ul class="mt-4 flex flex-wrap gap-1" aria-label="Stack">
       {stack.map((tool) => <li><Chip label={tool} /></li>)}
     </ul>
   </div>

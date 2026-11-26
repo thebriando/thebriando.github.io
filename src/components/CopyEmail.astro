@@ -10,12 +10,12 @@ const { email, class: className = '' } = Astro.props;
   <a href={`mailto:${email}`} class="link">{email}</a>
   <button
     type="button"
-    class="meta inline-flex items-center gap-1.5 text-fg-muted hover:text-fg"
+    class="meta inline-flex min-h-8 items-center gap-1 rounded-sm text-fg-muted hover:text-fg"
     aria-label={`Copy ${email} to clipboard`}
     data-copy-button
   >
     <svg
-      class="size-3.5"
+      class="size-4"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

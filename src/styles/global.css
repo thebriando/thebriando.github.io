@@ -28,15 +28,12 @@
 
 @theme {
   --color-*: initial;
-  --color-bg: light-dark(oklch(0.985 0.004 85), oklch(0.155 0.004 70));
+  --color-bg: light-dark(oklch(0.975 0.008 85), oklch(0.17 0.005 70));
   --color-bg-raised: light-dark(oklch(0.96 0.005 85), oklch(0.19 0.005 70));
   --color-fg: light-dark(oklch(0.17 0.008 70), oklch(0.94 0.006 80));
   --color-fg-muted: light-dark(oklch(0.46 0.01 70), oklch(0.68 0.008 75));
   --color-line: light-dark(oklch(0.87 0.006 80), oklch(0.28 0.005 70));
-  --color-accent: light-dark(oklch(0.55 0.11 60), oklch(0.82 0.09 75));
-
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-accent: light-dark(oklch(0.48 0.11 60), oklch(0.81 0.09 75));
 }
 
 @theme inline {
@@ -45,23 +42,22 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* Fluid editorial type scale, 375px -> 1440px */
 :root {
-  --text-display: clamp(3rem, 1.5rem + 7.5vw, 7.75rem);
-  --text-h2: clamp(1.875rem, 1.25rem + 2.5vw, 3.5rem);
-  --text-h3: clamp(1.375rem, 1.1rem + 1vw, 2rem);
-  --text-lede: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  --text-meta: 0.75rem;
+  --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --text-h2: clamp(2rem, 1.75rem + 1.2vw, 3rem);
+  --text-h3: clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+  --text-lede: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --text-body: 1rem;
+  --text-meta: 0.8125rem;
 
-  --leading-display: 0.95;
+  --leading-display: 1.02;
   --tracking-display: -0.025em;
   --measure: 62ch;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --max-w: 72rem;
-  --space-section: clamp(4.5rem, 2rem + 10vw, 10rem);
-  --space-block: clamp(2rem, 1rem + 4vw, 4rem);
+  --max-w: 70rem;
+  --space-section: clamp(3.5rem, 2rem + 4vw, 6rem);
+  --space-block: clamp(2rem, 1.25rem + 2vw, 3.25rem);
 }
 
 @layer base {
@@ -69,7 +65,6 @@
     background: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-geist);
-    font-size: var(--text-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -78,6 +73,7 @@
 
   body {
     min-height: 100dvh;
+    font-size: var(--text-body);
   }
 
   h1,
@@ -118,8 +114,8 @@
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 4px;
+    border-radius: 4px;
   }
   :focus:not(:focus-visible) {
     outline: none;
@@ -135,10 +131,14 @@
   .meta {
     font-family: var(--font-geist-mono);
     font-size: var(--text-meta);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-fg-muted);
     font-variant-numeric: tabular-nums;
+  }
+
+  .work-index {
+    color: var(--color-accent);
+    white-space: nowrap;
   }
 
   .lede {
@@ -151,7 +151,7 @@
   .link {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: var(--color-line);
+    text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     &:hover {
@@ -182,104 +182,9 @@
     color: var(--color-bg);
     font-family: var(--font-geist-mono);
     font-size: var(--text-meta);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    border-radius: 4px;
     &:focus-visible {
       top: var(--gutter);
     }
-  }
-}
-
-/* Grain: a fixed SVG turbulence overlay, no JS, no extra requests. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@variant dark {
-  body::before {
-    opacity: 0.08;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Motion: native only, and only when the visitor has not asked for less.
-   ------------------------------------------------------------------ */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 240ms;
-    animation-timing-function: var(--ease-out-quart);
-  }
-  ::view-transition-group(site-header) {
-    animation-duration: 0s;
-  }
-  ::view-transition-group(*) {
-    animation-timing-function: var(--ease-out-expo);
-    animation-duration: 360ms;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      translate: 0 14px;
-    }
-  }
-
-  .hero-line {
-    transition:
-      opacity 700ms var(--ease-out-quart),
-      translate 700ms var(--ease-out-quart);
-    transition-delay: calc(var(--i, 0) * 90ms);
-    @starting-style {
-      opacity: 0;
-      translate: 0 10px;
-    }
-  }
-
-  a,
-  button {
-    transition:
-      color 150ms,
-      background-color 150ms,
-      border-color 150ms,
-      text-decoration-color 150ms,
-      opacity 150ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    /* biome-ignore lint/complexity/noImportantStyles: must beat every animation declaration */
-    animation: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: must beat every transition declaration */
-    transition: none !important;
-  }
-}
-
-.site-header {
-  view-transition-name: site-header;
-}
-
-@media print {
-  body::before {
-    display: none;
   }
 }
