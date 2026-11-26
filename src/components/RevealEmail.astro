@@ -39,7 +39,6 @@ const encoded = btoa([...email].reverse().join(''));
     </button>
   </span>
   <span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1" hidden data-revealed>
-    <a class="link" data-email-link></a>
     <button
       type="button"
       class="meta inline-flex cursor-pointer items-center gap-2 text-fg-muted hover:text-fg"
@@ -69,17 +68,20 @@ const encoded = btoa([...email].reverse().join(''));
     const masked = root.querySelector<HTMLElement>('[data-masked]');
     const reveal = root.querySelector<HTMLButtonElement>('[data-reveal-button]');
     const revealed = root.querySelector<HTMLElement>('[data-revealed]');
-    const link = root.querySelector<HTMLAnchorElement>('[data-email-link]');
     const copy = root.querySelector<HTMLButtonElement>('[data-copy-button]');
     const status = root.querySelector<HTMLElement>('[data-copy-status]');
     const encoded = root.dataset.email;
-    if (!masked || !reveal || !revealed || !link || !copy || !status || !encoded) continue;
+    if (!masked || !reveal || !revealed || !copy || !status || !encoded) continue;
 
     const email = [...atob(encoded)].reverse().join('');
 
     reveal.addEventListener('click', () => {
+      // Built on reveal so the static page has no empty, hrefless anchor for crawlers to flag.
+      const link = document.createElement('a');
+      link.className = 'link';
       link.href = `mailto:${email}`;
       link.textContent = email;
+      revealed.prepend(link);
       copy.setAttribute('aria-label', `Copy ${email} to clipboard`);
       masked.hidden = true;
       revealed.hidden = false;

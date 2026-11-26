@@ -17,7 +17,6 @@ items:
     url: https://graphql.org
     note: The API layer behind the Jira Work Management features I built
   - name: Go
-    url: https://go.dev
     note: For services, like the backend of UW Marketplace
   - name: Docker
     url: https://www.docker.com
