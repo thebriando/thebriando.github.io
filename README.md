@@ -1,7 +1,7 @@
 # thebriando.github.io
 
-Personal site for Brian Do. Astro 7 with zero client-side framework, `light-dark()` theming,
-self-hosted fonts, and build-time OG images.
+Personal site for Brian Do. Editorial, static, and fast: Astro 7 with zero client-side framework,
+native View Transitions, `light-dark()` theming, self-hosted fonts, and build-time OG images.
 Deployed to GitHub Pages from `main`.
 
 ## Stack
@@ -9,7 +9,7 @@ Deployed to GitHub Pages from `main`.
 | Layer | Choice |
 | --- | --- |
 | Framework | [Astro 7](https://astro.build) (`output: 'static'`), MDX content collections |
-| Styling | Tailwind CSS 4 (`@theme` tokens in oklch) plus scoped CSS |
+| Styling | Tailwind CSS 4 (`@theme` tokens in oklch) plus scoped CSS; motion is CSS-only |
 | Fonts | Astro Fonts API: Instrument Serif, Geist, Geist Mono (self-hosted, subset, preloaded) |
 | OG images | Satori + resvg at build time (`src/pages/og/[...slug].png.ts`) |
 | Quality | Biome, `astro check`, Vitest, Playwright + axe, Lighthouse CI |
@@ -31,13 +31,6 @@ Other scripts: `pnpm build`, `pnpm preview`, `pnpm check`, `pnpm lint`, `pnpm fo
 `pnpm pdf` renders the hidden `/print/work/` sheet to `out/Brian-Do-Selected-Work.pdf`, a
 Letter-size PDF of the work entries for anyone who asks for one. It uses the same content
 collections and design tokens as the site, so it stays in sync with the work pages.
-
-## Design
-
-The site uses a field-notes layout: compact serif headings, warm paper and charcoal themes,
-and a numbered work index. Project rows lead with the first metric in each work entry; case
-studies and the print sheet show the full set. Keep page content visible immediately rather than
-adding entrance or scroll animations.
 
 ## Edit content
 

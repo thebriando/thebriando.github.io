@@ -5,14 +5,14 @@ import CopyEmail from './CopyEmail.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="wrap hairline mt-[var(--space-section)] py-8 md:py-12">
-  <div class="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_1fr_1fr]">
-    <div class="flex flex-col gap-2">
+<footer class="wrap hairline mt-[var(--space-section)] pt-10 pb-12">
+  <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="flex flex-col gap-3">
       <p class="meta">Get in touch</p>
       <CopyEmail email={site.email} />
       <p class="text-fg-muted">{site.location}</p>
     </div>
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-3">
       <p class="meta">Elsewhere</p>
       <ul class="flex flex-col gap-2">
         <li><a href={site.github} class="link" rel="me">GitHub</a></li>
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
         </li>
       </ul>
     </div>
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-3">
       <p class="meta">Pages</p>
       <ul class="flex flex-col gap-2">
         <li><a href="/" class="link">Home</a></li>
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
-  <p class="meta mt-8">
+  <p class="meta mt-12">
     © {year} {site.name}
   </p>
 </footer>

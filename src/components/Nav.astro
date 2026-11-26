@@ -6,18 +6,23 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="wrap border-b border-line">
-  <nav aria-label="Primary" class="flex min-h-16 items-center justify-between gap-3">
-    <a href="/" class="font-medium" aria-current={isCurrent('/') ? 'page' : undefined}>
+<header class="site-header">
+  <nav aria-label="Primary" class="wrap flex items-center justify-between py-6 md:py-8">
+    <a
+      href="/"
+      class="meta link-quiet"
+      aria-current={isCurrent('/') ? 'page' : undefined}
+      style="color: var(--color-fg)"
+    >
       {site.name}
     </a>
-    <ul class="flex items-center gap-3 sm:gap-6">
+    <ul class="flex items-center gap-5 md:gap-7">
       {
         site.nav.map(({ label, href }) => (
           <li>
             <a
               href={href}
-              class="nav-link link-quiet text-sm"
+              class="meta link-quiet"
               aria-current={isCurrent(href) ? 'page' : undefined}
             >
               {label}
@@ -25,18 +30,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
           </li>
         ))
       }
-      <li class="flex">
+      <li class="-mr-2 flex">
         <ThemeToggle />
       </li>
     </ul>
   </nav>
 </header>
-
-<style>
-  .nav-link[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.45em;
-  }
-</style>

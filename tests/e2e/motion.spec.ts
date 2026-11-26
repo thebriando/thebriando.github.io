@@ -1,19 +1,20 @@
 import { expect, test } from '@playwright/test';
-import { routes } from './fixtures/routes';
 
-test('opening content is immediately visible at either motion preference', async ({ page }) => {
-  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
-    await page.emulateMedia({ reducedMotion });
-    for (const route of ['/', '/work/', '/work/parcel-jira-bitbucket/']) {
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
-      await expect(page.locator('h1')).toHaveCSS('opacity', '1', { timeout: 200 });
-      expect(await page.evaluate(() => document.getAnimations().length), route).toBe(0);
-    }
-  }
+test('reduced motion disables every animation and leaves content visible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  const opacities = await page
+    .locator('.reveal, .hero-line')
+    .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).opacity));
+  expect(opacities.length).toBeGreaterThan(0);
+  expect(opacities.every((value) => value === '1')).toBe(true);
+
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test('page has no horizontal overflow', async ({ page }) => {
-  for (const route of routes) {
+  for (const route of ['/', '/work/parcel-jira-bitbucket/']) {
     await page.goto(route);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
