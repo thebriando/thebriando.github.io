@@ -2,7 +2,7 @@ export const site = {
   name: 'Brian Do',
   tagline: 'Senior Software Engineer',
   description:
-    "Brian Do is a senior software engineer in Seattle. Payment rails at SoFi, growth features in Jira, and the Parcel build pipeline behind Atlassian's largest frontends.",
+    'Brian Do is a senior software engineer in Seattle. He builds payment features at SoFi, and before that spent four years at Atlassian on Jira growth and the Parcel build pipeline.',
   url: 'https://thebriando.github.io',
   email: 'thebriando@gmail.com',
   github: 'https://github.com/thebriando',
@@ -14,13 +14,12 @@ export const site = {
   nav: [
     { label: 'Work', href: '/work/' },
     { label: 'Now', href: '/now/' },
-    { label: 'Uses', href: '/uses/' },
   ],
   education: {
     school: 'University of Washington',
     url: 'https://www.washington.edu',
     degree: 'B.S. Informatics',
-    focus: 'Software Development and Computer Science',
+    focus: 'software development and computer science',
     start: '2017',
     end: '2020',
   },
@@ -29,14 +28,14 @@ export const site = {
       name: 'UW Marketplace',
       role: 'Full-stack developer',
       description:
-        'An online marketplace for students to buy and sell, built on Go microservices behind nginx with a React frontend. Redis, MySQL, MongoDB, and RabbitMQ handle sessions, listings, and real-time updates.',
+        'A place for UW students to buy and sell from each other. I worked across the stack: Go microservices behind nginx, a React frontend, and Redis, MySQL, MongoDB, and RabbitMQ for sessions, listings, and live updates.',
       url: 'https://github.com/mollyyli/UW-MarketPlace',
     },
     {
       name: 'Unknown Target',
       role: 'Creator and designer',
       description:
-        'A small product brand: designed the products, ran the store and social channels, and shipped every order, earning over $5,000 in sales. Built a React admin portal with real-time financial analytics.',
+        'A small product brand I started. I designed the products, ran the store and social accounts, and shipped every order, for more than $5,000 in sales. I also built a React admin portal with real-time financial analytics.',
       url: 'https://unknown-target.com',
     },
   ],

@@ -14,18 +14,19 @@ const { education } = site;
 
 <BaseLayout title={site.name} description={site.description} ogSlug="home">
   <Hero kicker={`${site.role} · ${site.location}`}>
-    Products used by <em>millions</em>, and the tooling that ships them.
+    I build products used by millions, and the tools that ship them
     <p slot="sub" class="lede">
-      I'm Brian Do, a senior software engineer in Seattle. I've built payment rails at
-      <a href={site.company.url} class="link">SoFi</a>, growth features in Jira, and the Parcel build
-      pipeline behind Atlassian's largest frontends.
+      I'm Brian Do, a senior software engineer in Seattle. At
+      <a href={site.company.url} class="link">SoFi</a> I work on how members move money, from Pay in 4
+      and peer-to-peer payments to tracking a dispute. Before that, I spent four years at Atlassian
+      growing Jira and moving its build to Parcel.
     </p>
   </Hero>
 
   <section class="wrap" aria-labelledby="selected-work">
-    <SectionHeading id="selected-work" index="01" title="Selected work" />
+    <SectionHeading id="selected-work" title="Selected work" />
     <div>
-      {work.map((entry, index) => <WorkCard entry={entry} index={index} />)}
+      {work.map((entry) => <WorkCard entry={entry} />)}
     </div>
     <p class="mt-8">
       <a href="/work/" class="meta link-quiet">All work<span aria-hidden="true"> →</span></a>
@@ -33,26 +34,26 @@ const { education } = site;
   </section>
 
   <section class="wrap mt-[var(--space-section)]" aria-labelledby="experience">
-    <SectionHeading id="experience" index="02" title="Experience" />
+    <SectionHeading id="experience" title="Experience" />
     <Timeline items={experience} />
     <p class="mt-8">
       <a href={site.resumePath} class="meta link-quiet" download="Brian-Do-Resume.pdf">
-        Resume as PDF<span aria-hidden="true"> ↓</span>
+        Download my resume<span aria-hidden="true"> ↓</span>
       </a>
     </p>
   </section>
 
   <section class="wrap mt-[var(--space-section)]" aria-labelledby="education">
-    <SectionHeading id="education" index="03" title="Education" />
-    <div class="reveal grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+    <SectionHeading id="education" title="Education" />
+    <div class="hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
       <p class="meta pt-1">{education.start} – {education.end}</p>
       <div>
-        <h3 class="font-sans text-[1.0625rem] font-medium tracking-normal">
+        <h3 class="title-sans">
           {education.degree}
           <span class="text-fg-muted" aria-hidden="true"> · </span>
           <a href={education.url} class="link">{education.school}</a>
         </h3>
-        <p class="mt-2 max-w-[var(--measure)] text-fg-muted">Focus in {education.focus}.</p>
+        <p class="mt-2 max-w-[var(--measure)] text-fg-muted">Focused on {education.focus}</p>
       </div>
     </div>
   </section>

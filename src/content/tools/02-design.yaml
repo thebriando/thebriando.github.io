@@ -1,0 +1,10 @@
+category: Design
+order: 2
+items:
+  - name: Figma
+    url: https://www.figma.com
+    note: Where I work through interactions with designers before writing any code
+  - name: Adobe Illustrator and Photoshop
+    note: From running Unknown Target, my small product brand, before I moved into software
+  - name: Google Analytics
+    note: For checking what a feature actually changed

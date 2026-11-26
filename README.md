@@ -38,10 +38,11 @@ Everything editable lives under `src/content/` and is validated by `src/content.
 
 - **Work entry:** add `src/content/work/<slug>.mdx` with the frontmatter shown in an existing file.
   Set `draft: true` to keep it out of the build. The `order` field controls listing position.
-  Sections: Problem, My role, Approach, Outcome.
+  Sections: The problem, My part, How we did it, What changed.
 - **Experience:** one YAML file per role in `src/content/experience/`. Omit `end` for the current role.
-- **Now:** add a new dated file in `src/content/now/`; the newest `updated` wins.
-- **Uses:** one YAML file per category in `src/content/uses/`.
+- **Now:** add a new dated file in `src/content/now/`; the newest `updated` wins. Its body is the
+  "At work" paragraph; recent SoFi work is listed under it automatically.
+- **Tools:** one YAML file per category in `src/content/tools/`, shown on `/now/`.
 - **Everything else** (name, email, nav, education, side projects): `src/data/site.ts`.
 - **Resume PDF:** replace `public/brian-do-resume.pdf`.
 

@@ -5,8 +5,6 @@
   margin: 0.65in 0.75in 0.7in;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 7.5pt;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: #6f6a63;
 
   @bottom-left {
@@ -29,7 +27,7 @@ html {
   --text-h3: 17pt;
   --text-lede: 12.5pt;
   --text-body: 10.5pt;
-  --text-meta: 7.5pt;
+  --text-meta: 8pt;
   --measure: none;
 }
 
@@ -37,9 +35,6 @@ html {
 html,
 body {
   background: var(--color-bg);
-}
-body::before {
-  display: none;
 }
 
 /* Each sheet starts a new page; long entries may run onto a second page. */
@@ -71,8 +66,6 @@ body::before {
 .cover-contact dt {
   font-family: var(--font-geist-mono);
   font-size: var(--text-meta);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-fg-muted);
   padding-top: 2pt;
 }
@@ -135,11 +128,8 @@ body::before {
 .entry-body > h2:first-child {
   margin-top: 0;
 }
-.chips {
+.entry-stack {
   margin-top: 0.18in;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4pt;
   break-inside: avoid;
 }
 

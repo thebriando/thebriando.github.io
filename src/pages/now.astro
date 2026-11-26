@@ -2,25 +2,95 @@
 import { render } from 'astro:content';
 import Hero from '@/components/Hero.astro';
 import Prose from '@/components/Prose.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/data/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { formatLongDate, getLatestNow } from '@/lib/collections';
+import {
+  formatLongDate,
+  formatMonth,
+  getExperience,
+  getLatestNow,
+  getPublishedWork,
+  getTools,
+} from '@/lib/collections';
 
 const entry = await getLatestNow();
 if (!entry) throw new Error('No /now entry found in src/content/now');
 const { Content } = await render(entry);
 const updated = formatLongDate(entry.data.updated);
+
+const currentRole = (await getExperience()).find((item) => !item.data.end);
+const recent = (await getPublishedWork()).filter((work) => work.data.company === site.company.name);
+const tools = await getTools();
 ---
 
-<BaseLayout title="Now" description={`What Brian Do is focused on right now. Updated ${updated}.`} ogSlug="now">
+<BaseLayout
+  title="Now"
+  description={`What Brian Do is working on right now, and the tools he uses day to day. Updated ${updated}.`}
+  ogSlug="now"
+>
   <Hero kicker={`Now · ${entry.data.location}`} compact>
-    What I'm doing <em>now</em>.
+    What I'm up to
     <p slot="sub" class="meta">
       Updated <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time>
     </p>
   </Hero>
-  <div class="wrap">
-    <Prose>
-      <Content />
-    </Prose>
-  </div>
+
+  <section class="wrap" aria-labelledby="at-work">
+    <SectionHeading id="at-work" title="At work" />
+    <div class="hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+      <p class="meta pt-1">
+        {currentRole ? `${currentRole.data.company} · since ${formatMonth(currentRole.data.start)}` : site.company.name}
+      </p>
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+    {
+      recent.length > 0 && (
+        <div class="hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+          <p class="meta pt-1">Recently shipped</p>
+          <ul class="flex flex-col gap-4">
+            {recent.map((work) => (
+              <li>
+                <a href={`/work/${work.id}/`} class="title-sans link">
+                  {work.data.title}
+                </a>
+                <p class="meta mt-1">
+                  {work.data.metrics[0].value} {work.data.metrics[0].label.toLowerCase()}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </section>
+
+  <section id="tools" class="wrap mt-[var(--space-section)]" aria-labelledby="tools-heading">
+    <SectionHeading id="tools-heading" title="What I work with" />
+    {
+      tools.map((category) => (
+        <div class="hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+          <h3 class="meta pt-1 leading-normal">{category.data.category}</h3>
+          <ul class="flex flex-col gap-4">
+            {category.data.items.map((item) => (
+              <li class="grid gap-1 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-6">
+                <span class="font-medium">
+                  {item.url ? (
+                    <a href={item.url} class="link">
+                      {item.name}
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                </span>
+                {item.note && <span class="text-fg-muted">{item.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
 </BaseLayout>

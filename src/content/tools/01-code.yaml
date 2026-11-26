@@ -1,0 +1,23 @@
+category: Code
+order: 1
+items:
+  - name: TypeScript
+    url: https://www.typescriptlang.org
+    note: My default for anything that runs in a browser or on Node
+  - name: React
+    url: https://react.dev
+    note: What I've shipped the most production code in
+  - name: Node.js and pnpm
+    url: https://pnpm.io
+    note: pnpm for workspaces, and a store that doesn't copy every dependency into every project
+  - name: Parcel
+    url: https://parceljs.org
+    note: I helped ship it to Jira and Bitbucket, and it's still what I start new projects with
+  - name: GraphQL
+    url: https://graphql.org
+    note: The API layer behind the Jira Work Management features I built
+  - name: Go
+    url: https://go.dev
+    note: For services, like the backend of UW Marketplace
+  - name: Docker
+    url: https://www.docker.com

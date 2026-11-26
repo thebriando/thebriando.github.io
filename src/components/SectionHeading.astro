@@ -1,14 +1,11 @@
 ---
+/** Section title. The rows below it draw their own hairlines, so the heading has none. */
 interface Props {
   id: string;
-  index: string;
   title: string;
   class?: string;
 }
-const { id, index, title, class: className = '' } = Astro.props;
+const { id, title, class: className = '' } = Astro.props;
 ---
 
-<div class:list={['hairline flex items-baseline gap-6 pt-5', className]}>
-  <span class="meta" aria-hidden="true">{index}</span>
-  <h2 id={id} style="font-size: var(--text-h3)">{title}</h2>
-</div>
+<h2 id={id} class:list={['pb-4', className]} style="font-size: var(--text-h3)">{title}</h2>

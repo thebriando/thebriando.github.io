@@ -2,7 +2,7 @@ category: Setup
 order: 3
 items:
   - name: Terminal
-    note: zsh with Homebrew and nvm.
+    note: zsh, Homebrew, and nvm
   - name: Claude Code
     url: https://claude.com/claude-code
-    note: Pair programmer for spikes, migrations, and this site.
+    note: A pair programmer for spikes, migrations, and this site

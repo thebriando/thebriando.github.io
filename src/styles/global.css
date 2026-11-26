@@ -35,8 +35,7 @@
   --color-line: light-dark(oklch(0.87 0.006 80), oklch(0.28 0.005 70));
   --color-accent: light-dark(oklch(0.55 0.11 60), oklch(0.82 0.09 75));
 
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -52,7 +51,7 @@
   --text-h3: clamp(1.375rem, 1.1rem + 1vw, 2rem);
   --text-lede: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
   --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  --text-meta: 0.75rem;
+  --text-meta: 0.8125rem;
 
   --leading-display: 0.95;
   --tracking-display: -0.025em;
@@ -103,10 +102,6 @@
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
-  em,
-  i {
-    font-style: italic;
-  }
   p {
     text-wrap: pretty;
   }
@@ -135,10 +130,18 @@
   .meta {
     font-family: var(--font-geist-mono);
     font-size: var(--text-meta);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--color-fg-muted);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Sans title for list rows (roles, projects): body size, weight carries it. */
+  .title-sans {
+    font-family: var(--font-geist);
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
   }
 
   .lede {
@@ -182,28 +185,10 @@
     color: var(--color-bg);
     font-family: var(--font-geist-mono);
     font-size: var(--text-meta);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     &:focus-visible {
       top: var(--gutter);
     }
-  }
-}
-
-/* Grain: a fixed SVG turbulence overlay, no JS, no extra requests. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@variant dark {
-  body::before {
-    opacity: 0.08;
   }
 }
 
@@ -217,49 +202,35 @@ body::before {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 240ms;
-    animation-timing-function: var(--ease-out-quart);
+    animation-timing-function: var(--ease-out);
   }
   ::view-transition-group(site-header) {
     animation-duration: 0s;
   }
   ::view-transition-group(*) {
-    animation-timing-function: var(--ease-out-expo);
+    animation-timing-function: var(--ease-out);
     animation-duration: 360ms;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      translate: 0 14px;
-    }
   }
 
   .hero-line {
     transition:
-      opacity 700ms var(--ease-out-quart),
-      translate 700ms var(--ease-out-quart);
-    transition-delay: calc(var(--i, 0) * 90ms);
+      opacity 480ms var(--ease-out),
+      translate 480ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
     @starting-style {
       opacity: 0;
-      translate: 0 10px;
+      translate: 0 8px;
     }
   }
 
   a,
   button {
     transition:
-      color 150ms,
-      background-color 150ms,
-      border-color 150ms,
-      text-decoration-color 150ms,
-      opacity 150ms;
+      color 150ms var(--ease-out),
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      text-decoration-color 150ms var(--ease-out),
+      opacity 150ms var(--ease-out);
   }
 }
 
@@ -276,10 +247,4 @@ body::before {
 
 .site-header {
   view-transition-name: site-header;
-}
-
-@media print {
-  body::before {
-    display: none;
-  }
 }

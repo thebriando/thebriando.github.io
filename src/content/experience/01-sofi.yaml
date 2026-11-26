@@ -4,7 +4,7 @@ title: Senior Software Engineer
 team: Money Movement
 start: '2024-10'
 bullets:
-  - Spiked, scoped, and implemented new payment rails (Pay in 4, peer-to-peer) that shipped to more than 10 million banking members.
-  - Led an overhaul of the dispute UI to surface tracking data to members, cutting dispute-related customer service calls by more than 30%.
+  - Took Pay in 4 and peer-to-peer payments from first prototype to launch, for more than 10 million banking members
+  - Led a redesign of disputes so members can follow their case, cutting support calls about disputes by more than 30%
 stack: [TypeScript, React, Payments]
 order: 1

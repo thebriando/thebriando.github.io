@@ -6,7 +6,7 @@ import {
   getExperience,
   getLatestNow,
   getPublishedWork,
-  getUses,
+  getTools,
 } from '@/lib/collections';
 
 describe('work collection', () => {
@@ -49,14 +49,14 @@ describe('experience collection', () => {
   });
 });
 
-describe('now and uses', () => {
+describe('now and tools', () => {
   it('resolves the latest now entry', async () => {
     const now = await getLatestNow();
     expect(now?.data.updated).toBeInstanceOf(Date);
   });
 
-  it('orders uses categories', async () => {
-    const orders = (await getUses()).map((entry) => entry.data.order);
+  it('orders tool categories', async () => {
+    const orders = (await getTools()).map((entry) => entry.data.order);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
   });
 });

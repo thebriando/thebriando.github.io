@@ -5,8 +5,8 @@ team: Jira Growth · UI Platform
 start: '2020-07'
 end: '2024-10'
 bullets:
-  - Launched background images and card covers in Jira Work Management, growing monthly active users by 126k in six months, and led the Experimentation Guild.
-  - Migrated Jira and Bitbucket from Webpack to Parcel in production, saving two hours per branch build and $65k a year in CI.
-  - Led a redesign of Parcel's graph structure that improved build times by more than 12% and cut memory usage by more than 40%.
+  - Built background images and card covers for Jira Work Management, adding 126k monthly active users in six months, and led the Experimentation Guild
+  - Moved Jira and Bitbucket from Webpack to Parcel in production, saving two hours per branch build and $65k a year in CI
+  - Led a redesign of Parcel's internal graph that made builds more than 12% faster and cut memory use by more than 40%
 stack: [React, TypeScript, GraphQL, Parcel, Webpack]
 order: 2

@@ -9,16 +9,15 @@ export const getStaticPaths = (async () => {
     {
       params: { slug: 'home' },
       props: {
-        title: `${site.tagline} in ${site.location.replace(', WA', '')}.`,
+        title: `${site.tagline} in ${site.location.replace(', WA', '')}`,
         kicker: site.name,
       },
     },
     {
       params: { slug: 'work' },
-      props: { title: 'Selected work, with the numbers attached.', kicker: 'Work' },
+      props: { title: 'Four projects, and what changed because of them', kicker: 'Work' },
     },
-    { params: { slug: 'now' }, props: { title: "What I'm doing now.", kicker: 'Now' } },
-    { params: { slug: 'uses' }, props: { title: 'The tools I reach for.', kicker: 'Uses' } },
+    { params: { slug: 'now' }, props: { title: "What I'm up to", kicker: 'Now' } },
     ...work.map((entry) => ({
       params: { slug: `work/${entry.id}` },
       props: { title: entry.data.title, kicker: `Work · ${entry.data.company}` },

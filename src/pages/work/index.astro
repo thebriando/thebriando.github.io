@@ -8,31 +8,31 @@ import { getPublishedWork } from '@/lib/collections';
 
 const work = await getPublishedWork();
 const description =
-  'Selected work from SoFi and Atlassian: payment rails, dispute tracking, Jira growth features, and the Parcel bundler migration, each with the outcome attached.';
+  'Four projects from SoFi and Atlassian: Pay in 4 and peer-to-peer payments, dispute tracking, Jira Work Management growth, and the move to Parcel, each with what it changed.';
 ---
 
 <BaseLayout title="Work" description={description} ogSlug="work">
   <Hero kicker="Selected work" compact>
-    Four things I've shipped, with the <em>numbers</em> attached.
+    Four projects, and what changed because of them
     <p slot="sub" class="lede text-fg-muted">
-      The details behind each one: the problem, what I owned, how it was built, and what changed.
+      Each one covers the problem, the part I owned, how we built it, and what happened after launch.
     </p>
   </Hero>
 
   <section class="wrap" aria-labelledby="work-list">
     <h2 id="work-list" class="sr-only">Work</h2>
-    {work.map((entry, index) => <WorkCard entry={entry} index={index} />)}
+    {work.map((entry) => <WorkCard entry={entry} />)}
   </section>
 
   <section class="wrap mt-[var(--space-section)]" aria-labelledby="side-projects">
-    <SectionHeading id="side-projects" index="+" title="Side projects" />
+    <SectionHeading id="side-projects" title="Side projects" />
     <ul>
       {
         site.projects.map((project) => (
-          <li class="reveal hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+          <li class="hairline grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
             <p class="meta pt-1">{project.role}</p>
             <div>
-              <h3 class="font-sans text-[1.0625rem] font-medium tracking-normal">
+              <h3 class="title-sans">
                 <a href={project.url} class="link">
                   {project.name}
                 </a>

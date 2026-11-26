@@ -53,8 +53,8 @@ const now = defineCollection({
   }),
 });
 
-const uses = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/uses' }),
+const tools = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/tools' }),
   schema: z.object({
     category: z.string(),
     order: z.number().int(),
@@ -68,4 +68,4 @@ const uses = defineCollection({
   }),
 });
 
-export const collections = { work, experience, now, uses };
+export const collections = { work, experience, now, tools };

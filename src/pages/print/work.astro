@@ -1,8 +1,8 @@
 ---
 import { render } from 'astro:content';
-import Chip from '@/components/Chip.astro';
 import Metric from '@/components/Metric.astro';
 import Prose from '@/components/Prose.astro';
+import Stack from '@/components/Stack.astro';
 import { site } from '@/data/site';
 import PrintLayout from '@/layouts/PrintLayout.astro';
 import { formatPeriod, formatRange, getExperience, getPublishedWork } from '@/lib/collections';
@@ -26,9 +26,8 @@ const domain = site.url.replace(/^https?:\/\//, '');
     <p class="meta">Selected work · {year}</p>
     <h1 class="display">{site.name}</h1>
     <p class="lede">
-      Senior software engineer in Seattle. Products used by millions, and the tooling that ships
-      them: payment rails at SoFi, growth features in Jira, and the Parcel build pipeline behind
-      Atlassian's largest frontends.
+      Senior software engineer in Seattle. I build products used by millions, and the tools that
+      ship them: payments at SoFi, and Jira growth and the Parcel build pipeline at Atlassian.
     </p>
     <dl class="cover-contact">
       <dt>Email</dt>
@@ -71,13 +70,7 @@ const domain = site.url.replace(/^https?:\/\//, '');
           <Prose class="entry-body">
             <Content />
           </Prose>
-          <ul class="chips" aria-label="Stack">
-            {stack.map((item) => (
-              <li>
-                <Chip label={item} />
-              </li>
-            ))}
-          </ul>
+          <Stack items={stack} class="entry-stack" />
         </article>
       );
     })

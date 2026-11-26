@@ -4,7 +4,7 @@ import { routes } from './fixtures/routes';
 
 /**
  * Contrast is audited with reduced motion so axe measures settled colors rather than
- * elements mid-fade (the hero lines transition in, and .reveal items are scroll-driven).
+ * elements mid-fade (the hero lines transition in).
  */
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const route of routes) {

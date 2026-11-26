@@ -1,33 +1,33 @@
 ---
-title: New payment rails for ten million members
-summary: Spiked, scoped, and shipped Pay in 4 and peer-to-peer payments on SoFi's money movement platform, reaching more than ten million banking members.
+title: Pay in 4 and sending money to friends
+summary: Took Pay in 4 and peer-to-peer payments from first prototype to launch on SoFi's money movement platform, for more than ten million banking members.
 company: SoFi
 role: Senior Software Engineer, Money Movement
 period: { start: '2024' }
 metrics:
-  - { label: 'Members reached', value: '10M+' }
-  - { label: 'Payment rails shipped', value: '2' }
+  - { label: 'Banking members', value: '10M+' }
+  - { label: 'Payment features launched', value: '2' }
 stack: [TypeScript, React, Payments, Feature flags]
 order: 3
 ---
 
 
-## Problem
+## The problem
 
-SoFi's banking members expected to split a purchase into four payments and to send money to a friend without leaving the app. Each of those is a new payment rail: new ledger behavior, new risk and compliance surfaces, and new failure modes that have to be handled without ever leaving a member unsure where their money is.
+SoFi's banking members wanted to split a purchase into four payments and to send money to friends without leaving the app. Each of those is a new payment rail, with new ledger behavior, new risk and compliance checks, and new ways to fail. None of those failures can leave a member wondering where their money went.
 
-## My role
+## My part
 
-I joined the Money Movement team as a senior engineer and owned these rails from the first spike through launch. That meant proving feasibility, scoping the work across teams, and implementing the member-facing flows.
+I joined the Money Movement team as a senior engineer and owned both features from the first prototype through launch: proving they could work, scoping them across teams, and building the screens members use.
 
-## Approach
+## How we did it
 
-**Spike before scoping.** I built throwaway prototypes first to find the real constraints: which systems the rails touched, where latency lived, and what the unhappy paths looked like. Scoping only started once those were known.
+**Prototype before planning.** I built throwaway prototypes first to find the real constraints: which systems each feature touched, where the latency was, and what could go wrong. We only scoped the work once we knew those.
 
-**Design for the failure cases first.** A payment that silently fails is worse than one that never starts. The flows were built around explicit states for pending, delayed, and failed transfers, so the interface always tells the member what is happening and what comes next.
+**Design the failures first.** A payment that fails silently is worse than one that never starts. The flows are built around clear states for pending, delayed, and failed transfers, so members always know what's happening and what comes next.
 
-**Roll out to ten million people gradually.** Both rails went out behind flags and in stages, with metrics gating each expansion, so a problem would surface in thousands of accounts rather than millions.
+**Roll out slowly.** Both features went out behind flags in stages, with metrics gating each step, so a problem would show up in thousands of accounts rather than millions.
 
-## Outcome
+## What changed
 
-Pay in 4 and peer-to-peer payments shipped to more than ten million SoFi banking members.
+Pay in 4 and peer-to-peer payments are live for more than ten million SoFi banking members.

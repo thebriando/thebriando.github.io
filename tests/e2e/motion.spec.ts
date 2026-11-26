@@ -5,7 +5,7 @@ test('reduced motion disables every animation and leaves content visible', async
   await page.goto('/');
 
   const opacities = await page
-    .locator('.reveal, .hero-line')
+    .locator('.hero-line')
     .evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).opacity));
   expect(opacities.length).toBeGreaterThan(0);
   expect(opacities.every((value) => value === '1')).toBe(true);

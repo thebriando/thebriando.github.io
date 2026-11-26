@@ -1,0 +1,24 @@
+---
+/** Tools used on a role or project, as one quiet mono line separated by middots. */
+interface Props {
+  items: readonly string[];
+  class?: string;
+}
+const { items, class: className = '' } = Astro.props;
+---
+
+<ul class:list={['meta stack', className]} aria-label="Stack">
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .stack li:not(:last-child)::after {
+    content: '·' / '';
+    margin-inline: 8px;
+  }
+</style>

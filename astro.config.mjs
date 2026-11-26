@@ -9,6 +9,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
+  // /uses/ was folded into /now/ when the tools list moved there.
+  redirects: { '/uses/': '/now/#tools' },
   build: {
     // One ~12 kB stylesheet for the whole site: inlining it removes the render-blocking request.
     inlineStylesheets: 'always',
@@ -32,7 +34,7 @@ export default defineConfig({
       name: 'Instrument Serif',
       cssVariable: '--font-instrument-serif',
       weights: [400],
-      styles: ['normal', 'italic'],
+      styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['Georgia', 'serif'],
     },

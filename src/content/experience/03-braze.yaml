@@ -5,7 +5,7 @@ team: Email and SMS
 start: '2020-05'
 end: '2020-07'
 bullets:
-  - Shipped "message descriptions" so customers can annotate dashboard items, rolled out to millions of monthly active users.
-  - Built the frontend in TypeScript and React and the API in Ruby, with unit test coverage above 95%.
+  - Shipped message descriptions, a way for customers to add notes to items in their dashboard, to millions of monthly active users
+  - Built the frontend in TypeScript and React and the API in Ruby, with test coverage above 95%
 stack: [TypeScript, React, Ruby]
 order: 3

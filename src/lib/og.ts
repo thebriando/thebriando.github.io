@@ -27,12 +27,10 @@ let fonts: Promise<SatoriOptions['fonts']> | undefined;
 function loadFonts(): Promise<SatoriOptions['fonts']> {
   fonts ??= Promise.all([
     readFile(path.join(FONT_DIR, 'instrument-serif-latin-400-normal.woff')),
-    readFile(path.join(FONT_DIR, 'instrument-serif-latin-400-italic.woff')),
     readFile(path.join(FONT_DIR, 'geist-latin-400-normal.woff')),
     readFile(path.join(FONT_DIR, 'geist-latin-500-normal.woff')),
-  ]).then(([serif, serifItalic, sans, sansMedium]) => [
+  ]).then(([serif, sans, sansMedium]) => [
     { name: 'Instrument Serif', data: serif, weight: 400, style: 'normal' },
-    { name: 'Instrument Serif', data: serifItalic, weight: 400, style: 'italic' },
     { name: 'Geist', data: sans, weight: 400, style: 'normal' },
     { name: 'Geist', data: sansMedium, weight: 500, style: 'normal' },
   ]);
@@ -78,8 +76,6 @@ export async function renderOg({
           gap: 16,
           fontSize: 22,
           fontWeight: 500,
-          letterSpacing: 2,
-          textTransform: 'uppercase',
           color: palette.muted,
         },
         [

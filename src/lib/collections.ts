@@ -3,7 +3,7 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 export type WorkEntry = CollectionEntry<'work'>;
 export type ExperienceEntry = CollectionEntry<'experience'>;
 export type NowEntry = CollectionEntry<'now'>;
-export type UsesEntry = CollectionEntry<'uses'>;
+export type ToolsEntry = CollectionEntry<'tools'>;
 
 /** Work entries that are ready to publish, in display order. */
 export async function getPublishedWork(): Promise<WorkEntry[]> {
@@ -23,9 +23,9 @@ export async function getLatestNow(): Promise<NowEntry | undefined> {
   return entries.sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime())[0];
 }
 
-/** /uses categories in display order. */
-export async function getUses(): Promise<UsesEntry[]> {
-  const entries = await getCollection('uses');
+/** Tool categories for /now, in display order. */
+export async function getTools(): Promise<ToolsEntry[]> {
+  const entries = await getCollection('tools');
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 

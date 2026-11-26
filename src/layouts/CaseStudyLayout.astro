@@ -1,7 +1,7 @@
 ---
-import Chip from '@/components/Chip.astro';
 import Metric from '@/components/Metric.astro';
 import Prose from '@/components/Prose.astro';
+import Stack from '@/components/Stack.astro';
 import { formatPeriod, getPublishedWork, type WorkEntry } from '@/lib/collections';
 import BaseLayout from './BaseLayout.astro';
 
@@ -20,10 +20,12 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
 <BaseLayout title={title} description={summary} ogSlug={`work/${entry.id}`} type="article">
   <article>
     <header class="wrap pt-[var(--space-block)]">
-      <p class="meta hero-line" style="--i: 0">
+      <p class="meta hero-line flex flex-wrap gap-x-2" style="--i: 0">
         <a href="/work/" class="link-quiet">Work</a>
-        <span class="mx-2" aria-hidden="true">·</span>{company}
-        <span class="mx-2" aria-hidden="true">·</span>{formatPeriod(period)}
+        <span aria-hidden="true">·</span>
+        <span>{company}</span>
+        <span aria-hidden="true">·</span>
+        <span>{formatPeriod(period)}</span>
       </p>
       <h1 class="hero-line mt-6 max-w-[16ch]" style={`--i: 1; view-transition-name: work-${entry.id}`}>
         {title}
@@ -54,10 +56,8 @@ const next = index < all.length - 1 ? all[index + 1] : undefined;
           <p>{role}</p>
         </div>
         <div>
-          <p class="meta mb-3">Stack</p>
-          <ul class="flex flex-wrap gap-2">
-            {stack.map((item) => <li><Chip label={item} /></li>)}
-          </ul>
+          <p class="meta mb-2">Built with</p>
+          <Stack items={stack} />
         </div>
       </aside>
     </div>
