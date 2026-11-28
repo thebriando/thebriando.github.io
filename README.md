@@ -13,22 +13,22 @@ Deployed to GitHub Pages from `main`.
 | Fonts | Astro Fonts API: Instrument Serif, Geist, Geist Mono (self-hosted, subset, preloaded) |
 | OG images | Satori + resvg at build time (`src/pages/og/[...slug].png.ts`) |
 | Quality | Biome, `astro check`, Vitest, Playwright + axe, Lighthouse CI |
-| Runtime | Node 24 LTS, pnpm 12 |
+| Runtime | [Bun](https://bun.sh) 1.4 (package manager, script runner, and runtime) |
 
 ## Develop
 
-Install [pnpm 12](https://pnpm.io/installation) (a native binary; Corepack cannot run it), then:
+Install [Bun 1.4+](https://bun.sh/docs/installation), then:
 
 ```sh
-pnpm install
-pnpm dev          # http://localhost:4321
-pnpm verify       # lint, typecheck, unit tests, build, e2e
+bun install
+bun dev           # http://localhost:4321
+bun verify        # lint, typecheck, unit tests, build, e2e
 ```
 
-Other scripts: `pnpm build`, `pnpm preview`, `pnpm check`, `pnpm lint`, `pnpm format`,
-`pnpm test`, `pnpm test:e2e` (run `pnpm exec playwright install chromium` once), `pnpm lhci`.
+Other scripts: `bun run build`, `bun run preview`, `bun run check`, `bun run lint`, `bun run format`,
+`bun run test`, `bun run test:e2e` (run `bunx --bun playwright install chromium` once), `bun run lhci`.
 
-`pnpm pdf` renders the hidden `/print/work/` sheet to `out/Brian-Do-Selected-Work.pdf`, a
+`bun run pdf` renders the hidden `/print/work/` sheet to `out/Brian-Do-Selected-Work.pdf`, a
 Letter-size PDF of the work entries for anyone who asks for one. It uses the same content
 collections and design tokens as the site, so it stays in sync with the work pages.
 
