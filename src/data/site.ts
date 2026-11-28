@@ -1,14 +1,14 @@
 export const site = {
   name: 'Brian Do',
-  tagline: 'Senior Software Engineer',
+  tagline: 'Senior Frontend Engineer',
   description:
-    'Brian Do is a senior software engineer in Seattle. He builds payment features at SoFi, and before that spent four years at Atlassian on Jira growth and the Parcel build pipeline.',
+    'Brian Do is a senior frontend engineer in Seattle. He builds payment features at SoFi, and before that spent four years at Atlassian on Jira growth and the Parcel build pipeline.',
   url: 'https://thebriando.github.io',
   email: 'thebriando@gmail.com',
   github: 'https://github.com/thebriando',
   githubHandle: 'thebriando',
   location: 'Seattle, WA',
-  role: 'Senior Software Engineer',
+  role: 'Senior Frontend Engineer',
   company: { name: 'SoFi', url: 'https://www.sofi.com' },
   resumePath: '/brian-do-resume.pdf',
   nav: [

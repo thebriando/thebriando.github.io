@@ -1,10 +1,12 @@
 company: SoFi
 url: https://www.sofi.com
-title: Senior Software Engineer
+title: Senior Frontend Engineer
 team: Money Movement
 start: '2024-10'
 bullets:
-  - Took Pay in 4 and peer-to-peer payments from first prototype to launch, for more than 10 million banking members
+  - Took Pay in 4 and peer-to-peer payments from first prototype to launch, for more than 17 million banking members
   - Led a redesign of disputes so members can follow their case, cutting support calls about disputes by more than 30%
+  - Shipped Zelle V2, a full API migration and UI refresh that saves more than $8M a year and modernizes the member experience
+  - Wrote shared agent skills and automations that moved my team to AI-native development, tripling our PRs and doubling code reviews
 stack: [TypeScript, React, Payments]
 order: 1

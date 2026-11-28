@@ -1,6 +1,6 @@
 # Brian Do
 
-> Senior software engineer in Seattle, WA. I build products used by millions, and the tools that ship them: payments at SoFi (Oct 2024–present), and Jira growth and the Parcel build pipeline at Atlassian (Jul 2020–Oct 2024).
+> Senior frontend engineer in Seattle, WA. I build products used by millions, and the tools that ship them: payments at SoFi (Oct 2024–present), and Jira growth and the Parcel build pipeline at Atlassian (Jul 2020–Oct 2024).
 
 ## Pages
 

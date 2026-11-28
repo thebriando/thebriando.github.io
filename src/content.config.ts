@@ -39,7 +39,7 @@ const experience = defineCollection({
       .string()
       .regex(/^\d{4}-\d{2}$/)
       .optional(),
-    bullets: z.array(z.string()).min(1).max(3),
+    bullets: z.array(z.string()).min(1).max(4),
     stack: z.array(z.string()),
     order: z.number().int(),
   }),
