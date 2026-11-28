@@ -59,6 +59,8 @@ export async function renderOg({
     {
       width: OG_WIDTH,
       height: OG_HEIGHT,
+      // Satori now sizes boxes like browsers (content-box), which would push the footer off-canvas.
+      boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',

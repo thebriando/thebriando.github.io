@@ -6,14 +6,14 @@ Deployed to GitHub Pages from `main`.
 
 ## Stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | [Astro 7](https://astro.build) (`output: 'static'`), MDX content collections |
-| Styling | Tailwind CSS 4 (`@theme` tokens in oklch) plus scoped CSS; motion is CSS-only |
-| Fonts | Astro Fonts API: Instrument Serif, Geist, Geist Mono (self-hosted, subset, preloaded) |
-| OG images | Satori + resvg at build time (`src/pages/og/[...slug].png.ts`) |
-| Quality | Biome, `astro check`, Vitest, Playwright + axe, Lighthouse CI |
-| Runtime | [Bun](https://bun.sh) 1.4 (package manager, script runner, and runtime) |
+| Layer     | Choice                                                                                |
+| --------- | ------------------------------------------------------------------------------------- |
+| Framework | [Astro 7](https://astro.build) (`output: 'static'`), MDX content collections          |
+| Styling   | Tailwind CSS 4 (`@theme` tokens in oklch) plus scoped CSS; motion is CSS-only         |
+| Fonts     | Astro Fonts API: Instrument Serif, Geist, Geist Mono (self-hosted, subset, preloaded) |
+| OG images | Satori + resvg at build time (`src/pages/og/[...slug].png.ts`)                        |
+| Quality   | Biome, `astro check`, Vitest, Playwright + axe, Lighthouse CI                         |
+| Runtime   | [Bun](https://bun.sh) 1.4 (package manager, script runner, and runtime)               |
 
 ## Develop
 

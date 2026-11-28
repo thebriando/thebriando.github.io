@@ -2,8 +2,8 @@ company: Atlassian
 url: https://www.atlassian.com
 title: Software Engineer
 team: Jira Growth · UI Platform
-start: '2020-07'
-end: '2024-10'
+start: "2020-07"
+end: "2024-10"
 bullets:
   - Built background images and card covers for Jira Work Management, adding 126k monthly active users in six months, and led the Experimentation Guild
   - Moved Jira and Bitbucket from Webpack to Parcel in production, saving two hours per branch build and $65k a year in CI

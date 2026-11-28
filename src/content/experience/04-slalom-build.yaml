@@ -2,8 +2,8 @@ company: Slalom Build
 url: https://www.slalombuild.com
 title: Software Engineer Intern
 team: Hack
-start: '2019-06'
-end: '2019-08'
+start: "2019-06"
+end: "2019-08"
 bullets:
   - Built a full-stack app for running company-sponsored hackathons, used by dozens of teams and hundreds of people
   - Worked on a team of ten with Angular 6 and AWS (Lambda, DynamoDB, S3, Cognito), demoing to stakeholders every sprint
