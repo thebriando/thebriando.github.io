@@ -9,7 +9,7 @@ import { formatPeriod, formatRange, getExperience, getPublishedWork } from '@/li
 
 /**
  * Print sheet: a PDF of selected work for people who ask for one.
- * Rendered to out/Brian-Do-Selected-Work.pdf by `pnpm pdf`. Not linked from the site.
+ * Rendered to out/Brian-Do-Selected-Work.pdf by `bun run pdf`. Not linked from the site.
  * Page footers and numbers come from the @page margin boxes in print.css.
  */
 const work = await getPublishedWork();

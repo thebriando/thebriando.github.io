@@ -1,0 +1,4 @@
+[install]
+# Skip package versions published less than a day ago, so a freshly compromised release
+# has time to be caught and pulled before it reaches this site. (Carried over from pnpm.)
+minimumReleaseAge = 86400 # seconds

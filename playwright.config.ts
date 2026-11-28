@@ -23,9 +23,9 @@ export default defineConfig({
     },
   ],
   // `astro preview` runs in the foreground in CI. Inside an AI-agent shell Astro 7 daemonizes it
-  // instead; there, start `pnpm preview` yourself and `reuseExistingServer` picks it up.
+  // instead; there, start `bun run preview` yourself and `reuseExistingServer` picks it up.
   webServer: {
-    command: `pnpm preview --port ${PORT}`,
+    command: `bun run preview --port ${PORT}`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

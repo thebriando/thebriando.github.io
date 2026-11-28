@@ -2,23 +2,26 @@
   "name": "thebriando.github.io",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.1.0",
+  "packageManager": "bun@1.4.2",
   "engines": {
-    "node": ">=24.0.0"
+    "bun": ">=1.4.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
+    "dev": "bun --bun astro dev",
+    "build": "bun --bun astro build",
+    "preview": "bun --bun astro preview",
+    "check": "bun --bun astro check",
     "lint": "biome ci .",
     "format": "biome format --write .",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "lhci": "lhci autorun",
-    "verify": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:e2e",
-    "pdf": "astro build && node scripts/work-pdf.mjs"
+    "test": "bun --bun vitest run",
+    "test:e2e": "bunx --bun playwright test",
+    "lhci": "bunx --bun lhci autorun",
+    "verify": "bun run lint && bun run check && bun run test && bun run build && bun run test:e2e",
+    "pdf": "bun run build && bun scripts/work-pdf.mjs"
   },
+  "trustedDependencies": [
+    "esbuild"
+  ],
   "dependencies": {
     "@astrojs/mdx": "8.0.0",
     "@astrojs/sitemap": "3.7.4",
